@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Rentals - AgriRent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav th:replace="~{base :: navbar}"></nav>
+<div class="container mt-4">
+    <h2><i class="fas fa-cogs"></i> Manage Equipment Rentals</h2>
+    <div class="table-responsive" th:if="${!rentals.isEmpty()}">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Equipment</th><th>Renter</th><th>Start Date</th><th>End Date</th>
+                    <th>Cost</th><th>Payment Method</th><th>Screenshot</th><th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td><strong th:text="${rental.equipment.name}"></strong></td>
+                    <td th:text="${rental.renter.username}"></td>
+                    <td th:text="${rental.startDate}"></td>
+                    <td th:text="${rental.endDate}"></td>
+                    <td>&#8377;<span th:text="${#numbers.formatDecimal(rental.totalCost,1,2)}"></span></td>
+                    <td><span class="badge bg-secondary" th:text="${rental.paymentMethod}"></span></td>
+                    <td>
+                        <a th:if="${rental.transactionScreenshot != null}" th:href="@{/{path}(path=${rental.transactionScreenshot})}"
+                           target="_blank" class="btn btn-sm btn-info"><i class="fas fa-image"></i> View</a>
+                        <span th:unless="${rental.transactionScreenshot != null}" class="text-muted">No screenshot</span>
+                    </td>
+                    <td><span class="badge" th:classappend="${rental.status == 'completed'} ? 'bg-success' : (${rental.status == 'active'} ? 'bg-primary' : 'bg-warning')"
+                              th:text="${rental.status}"></span></td>
+                    <td>
+                        <form th:if="${rental.status == 'pending'}" th:action="@{/rentals/{id}/approve(id=${rental.id})}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                        </form>
+                        <form th:if="${rental.status == 'active'}" th:action="@{/rentals/{id}/return(id=${rental.id})}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-warning">Mark Returned</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="text-center py-5" th:if="${rentals.isEmpty()}">
+        <h3>No rental requests</h3>
+        <a href="/equipment/my-equipment" class="btn btn-primary">View My Equipment</a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

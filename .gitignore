@@ -1,0 +1,29 @@
+# Maven
+target/
+*.jar
+*.war
+
+# Database
+*.db
+
+# Logs
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads
+src/main/resources/static/uploads/transactions/*
+!src/main/resources/static/uploads/transactions/.gitkeep
+
+# Maven wrapper (not present but just in case)
+!.mvn/wrapper/maven-wrapper.jar

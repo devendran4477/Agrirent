@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Rentals - AgriRent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav th:replace="~{base :: navbar}"></nav>
+<div class="container mt-4">
+    <h2><i class="fas fa-list"></i> My Rentals</h2>
+    <div class="table-responsive" th:if="${!rentals.isEmpty()}">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Equipment</th><th>Owner</th><th>Start Date</th><th>End Date</th>
+                    <th>Cost</th><th>Payment Method</th><th>Status</th><th>Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td><strong th:text="${rental.equipment.name}"></strong><br>
+                        <small class="text-muted" th:text="${rental.equipment.category}"></small></td>
+                    <td th:text="${rental.equipment.owner.username}"></td>
+                    <td th:text="${rental.startDate}"></td>
+                    <td th:text="${rental.endDate}"></td>
+                    <td>&#8377;<span th:text="${#numbers.formatDecimal(rental.totalCost,1,2)}"></span></td>
+                    <td><span class="badge bg-secondary" th:text="${rental.paymentMethod}"></span></td>
+                    <td><span class="badge" th:classappend="${rental.status == 'completed'} ? 'bg-success' : (${rental.status == 'active'} ? 'bg-primary' : 'bg-warning')"
+                              th:text="${rental.status}"></span></td>
+                    <td><span class="badge" th:classappend="${rental.paymentStatus == 'paid'} ? 'bg-success' : 'bg-warning'"
+                              th:text="${rental.paymentStatus}"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="text-center py-5" th:if="${rentals.isEmpty()}">
+        <h3>No rentals yet</h3>
+        <a href="/equipment" class="btn btn-success">Browse Equipment</a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

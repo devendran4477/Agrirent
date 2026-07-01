@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriRent - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .hero-section { background: linear-gradient(135deg, #28a745, #20c997); }
+        .card { border: none; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-radius: 10px; }
+    </style>
+</head>
+<body>
+<div th:replace="~{base :: navbar}"></div>
+<div class="container mt-4">
+
+    <div class="hero-section text-white py-5 mb-5 rounded text-center" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images.jpg') center/cover no-repeat;">
+        <h1 class="display-4"><i class="fas fa-tractor"></i> Welcome to AgriRent</h1>
+        <p class="lead">Rent agricultural equipment from trusted farmers and businesses</p>
+        <a href="/equipment" class="btn btn-light btn-lg">Browse Equipment</a>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="fas fa-tools fa-3x text-success mb-2"></i>
+                <h5 th:text="${totalEquipment}">0</h5>
+                <p class="text-muted">Total Equipment</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="fas fa-check-circle fa-3x text-primary mb-2"></i>
+                <h5 th:text="${availableEquipment}">0</h5>
+                <p class="text-muted">Available Now</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="fas fa-handshake fa-3x text-warning mb-2"></i>
+                <h5 th:text="${activeRentals}">0</h5>
+                <p class="text-muted">Active Rentals</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="fas fa-users fa-3x text-info mb-2"></i>
+                <h5 th:text="${totalUsers}">0</h5>
+                <p class="text-muted">Registered Users</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4">Featured Equipment</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="item : ${equipment}">
+            <div class="card h-100">
+                <img th:src="${item.imageUrl}" class="card-img-top" alt="Equipment" style="height:200px; object-fit:cover;"
+                     onerror="this.onerror=null;this.src='/images.jpg'">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${item.name}"></h5>
+                    <p>
+                        <span class="badge bg-secondary" th:text="${item.category}"></span>
+                        <span class="badge bg-success">&#8377;<span th:text="${#numbers.formatDecimal(item.dailyRate, 1, 2)}"></span>/day</span>
+                    </p>
+                    <p class="card-text" th:text="${#strings.abbreviate(item.description, 100)}"></p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted" th:text="${item.location}"></small>
+                        <a th:href="@{/equipment/{id}(id=${item.id})}" class="btn btn-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
